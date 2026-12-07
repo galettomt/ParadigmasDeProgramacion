@@ -1,0 +1,20 @@
+[
+  {
+    "titulo": "comprar pan",
+    "descripcion": "de pancho",
+    "estado": "En Curso",
+    "creacion": "2026-12-07T18:46:25.441Z",
+    "ultimaEdicion": "2026-12-07T19:18:27.334Z",
+    "vencimiento": "2026-12-07",
+    "dificultad": 2
+  },
+  {
+    "titulo": "comprar lapiz",
+    "descripcion": "para la facu",
+    "estado": "Pendiente",
+    "creacion": "2026-12-07T19:34:12.605Z",
+    "ultimaEdicion": null,
+    "vencimiento": null,
+    "dificultad": 1
+  }
+]
