@@ -1,6 +1,7 @@
 import { prompt } from "../entrada/entrada";
 import { detalleTarea } from "./detalleTarea";
-import { obtenerEstado, activas, Tarea } from "../tipos/tipos";
+import { obtenerEstado, activas, Estado } from "../tarea/modeloTarea";
+import { Tarea } from "../tarea/Tarea";
 
 // opción del menu
 const filtroEstados = Object.freeze({
@@ -9,21 +10,22 @@ const filtroEstados = Object.freeze({
   3: { titulo: "Estas son todas tus tareas EN CURSO.\n", estado: "e" },
   4: { titulo: "Estas son todas tus tareas TERMINADAS\n", estado: "t" },
   5: { titulo: "Estas son todas tus tareas CANCELADAS\n", estado: "c" },
-});
+} as const);
 
 export const obtenerTareasPorEstado = (
   tareas: Tarea[],
-  estado: string,
+  estado: Estado | "",
 ): Tarea[] =>
   estado === "" ? tareas : tareas.filter((t) => t.estado === estado);
-
-export const generarLineaTarea = (tarea: Tarea): string =>
-  `[ ${tarea.id} ] ${tarea.titulo} | Estado: ${obtenerEstado(tarea.estado)}`;
 
 export const generarVistaLista = (tareas: Tarea[]): string =>
   tareas.length === 0
     ? "No hay tareas para mostrar."
-    : tareas.map(generarLineaTarea).join("\n");
+    : tareas
+        .map(
+          (t) => `[ ${t.id} ] ${t.titulo} | Estado: ${obtenerEstado(t.estado)}`,
+        )
+        .join("\n");
 
 const elegirTarea = (visibles: Tarea[], tareas: Tarea[]): Tarea[] => {
   const id = parseInt(
@@ -35,7 +37,7 @@ const elegirTarea = (visibles: Tarea[], tareas: Tarea[]): Tarea[] => {
     return tareas;
   }
 
-  const elegida = visibles.find((tarea: Tarea) => tarea.id === id);
+  const elegida = visibles.find((t: Tarea) => t.id === id);
 
   if (!elegida) {
     console.log("ERROR: ID no encontrado en esta lista");

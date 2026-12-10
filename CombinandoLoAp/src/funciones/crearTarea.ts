@@ -1,12 +1,10 @@
 import { prompt } from "../entrada/entrada";
-import {
-  construirTarea,
-  validarTarea,
-  Tarea,
-  Dificultad,
-} from "../tipos/tipos";
+import { validarTarea, Dificultad } from "../tarea/modeloTarea";
+import { construirTarea } from "../tarea/construirTarea";
+import { Tarea } from "../tarea/Tarea";
 
-const esTextoNoVacio = (texto: string): boolean => texto !== "";
+const esTextoNoVacio = (texto: string): boolean =>
+  texto.trim() == "" && texto.trim().length <= 100;
 
 const esDificultadValida = (texto: string): boolean =>
   ["1", "2", "3"].includes(texto);
@@ -28,10 +26,15 @@ export const armarTarea = ({
   descripcion: string;
   dificultad: Dificultad;
   vencimiento: string;
-}): Tarea => ({
-  ...construirTarea(id, nombre, descripcion, "p", dificultad),
-  vencimiento: vencimiento || null,
-});
+}): Tarea =>
+  construirTarea(
+    id,
+    nombre,
+    descripcion || null,
+    "p",
+    dificultad,
+    vencimiento || null,
+  );
 
 const pedirValido = (
   mensaje: string,

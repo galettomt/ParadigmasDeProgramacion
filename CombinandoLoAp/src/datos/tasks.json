@@ -42,5 +42,16 @@
     "ultimaEdicion": null,
     "vencimiento": null,
     "eliminada": false
+  },
+  {
+    "id": 5,
+    "titulo": "comprar auriculares",
+    "descripcion": "en mercado libre",
+    "estado": "p",
+    "dificultad": 2,
+    "creacion": "2026-12-10T15:54:29.205Z",
+    "ultimaEdicion": null,
+    "vencimiento": null,
+    "eliminada": false
   }
 ]

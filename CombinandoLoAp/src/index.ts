@@ -3,44 +3,31 @@ import { cargarTareas, guardarTareas } from "./datos/almacenamiento";
 import { buscarTarea } from "./funciones/buscarTarea";
 import { crearTarea } from "./funciones/crearTarea";
 import { mostrarTarea, OpcionFiltro } from "./funciones/mostrarTarea";
-import { activas, construirTarea, Tarea } from "./tipos/tipos";
+import { activas } from "./tarea/modeloTarea";
+import { Tarea } from "./tarea/Tarea";
 import { eliminarTarea } from "./funciones/eliminarTarea";
 import { ordenarTareas } from "./funciones/ordenarTareas";
+import {
+  mostrarEstadistica,
+  OpcionEstadistica,
+} from "./funciones/estadisticasTarea";
 
 const RUTA = "./src/datos/tasks.json";
-
-const construirTareas = (datos: Tarea[]): Tarea[] =>
-  datos.map((t, i) => ({
-    ...construirTarea(
-      t.id ?? i + 1,
-      t.titulo,
-      t.descripcion ?? "",
-      t.estado,
-      t.dificultad,
-    ),
-    ...t,
-    id: t.id ?? i + 1,
-  }));
 
 const siguienteId = (tareas: Tarea[]): number =>
   tareas.reduce((max, t) => Math.max(max, t.id), 0) + 1;
 
-const esOpcionValida =
-  (opciones: number[]) =>
-  (n: number): boolean =>
-    opciones.includes(n);
-
 const pedirOpcion = (mensaje: string, opciones: number[]): number => {
   const op = parseInt(prompt(mensaje));
 
-  if (esOpcionValida(opciones)(op)) return op;
+  if (opciones.includes(op)) return op;
 
   console.log("\nERROR: Opcion invalida, vuelva a elegir una opcion\n");
   return pedirOpcion(mensaje, opciones);
 };
 
 const MENU_PRINCIPAL =
-  "[1] Ver mis tareas\n[2] Buscar una tarea\n[3] Agregar una tarea\n[4] Eliminar una tarea\n[5] Ordenar tareas\n[0] Salir\n> ";
+  "[1] Ver mis tareas\n[2] Buscar una tarea\n[3] Agregar una tarea\n[4] Eliminar una tarea\n[5] Ordenar tareas\n[6] Estadisticas de tareas\n[0] Salir\n> ";
 
 const MENU_FILTRO =
   "[1] Todas\n[2] Pendiente\n[3] En curso\n[4] Terminadas\n[5] Canceladas\n[0] Volver\n> ";
@@ -54,64 +41,91 @@ const verTareas = (tareas: Tarea[]): Tarea[] => {
     return tareas;
   }
 
-  if (filtro >= 1 && filtro <= 5) {
-    return mostrarTarea(filtro as OpcionFiltro, tareas);
+  return mostrarTarea(filtro as OpcionFiltro, tareas);
+};
+
+const MENU_ESTADISTICAS =
+  "[1] Cantidad total de tareas\n[2] Porcentaje/Cantidad de tareas en cada estado\n[3] Porcentaje/Cantidad de tareas según cada dificultad\n[0] Volver\n> ";
+
+const verEstadisticas = (tareas: Tarea[]): Tarea[] => {
+  console.log("\nESTADISTICAS\n");
+  const op = pedirOpcion(MENU_ESTADISTICAS, [0, 1, 2, 3]);
+
+  if (op === 0) {
+    console.log("\nVolviendo...\n");
+    return tareas;
   }
 
-  return tareas;
+  return mostrarEstadistica(op as OpcionEstadistica, tareas);
 };
 
 const SIN_TAREAS = "\nNo tenes ninguna tarea cargada.";
 
 // Recibe el estado actual y devuelve el estado final al salir
-const ciclo = (tareas: Tarea[]): Tarea[] => {
-  console.log("\n¿Que deseas hacer?\n");
-  const op = pedirOpcion(MENU_PRINCIPAL, [0, 1, 2, 3, 4, 5]);
-  const hayTareas = activas(tareas).length > 0;
+const ciclo = (tareasIniciales: Tarea[]): Tarea[] => {
+  let tareas = tareasIniciales;
+  let salir = false;
 
-  switch (op) {
-    case 1:
-      if (!hayTareas) {
-        console.log(SIN_TAREAS);
-        return ciclo(tareas);
-      }
-      return ciclo(verTareas(tareas));
+  while (!salir) {
+    console.log("\n¿Que deseas hacer?\n");
+    const op = pedirOpcion(MENU_PRINCIPAL, [0, 1, 2, 3, 4, 5, 6]);
+    const hayTareas = activas(tareas).length > 0;
 
-    case 2:
-      if (!hayTareas) {
-        console.log(SIN_TAREAS);
-      } else {
-        buscarTarea(activas(tareas));
-      }
-      return ciclo(tareas);
+    switch (op) {
+      case 1:
+        if (!hayTareas) {
+          console.log(SIN_TAREAS);
+        } else {
+          tareas = verTareas(tareas);
+        }
+        break;
 
-    case 3:
-      return ciclo(crearTarea(tareas, siguienteId(tareas)));
+      case 2:
+        if (!hayTareas) {
+          console.log(SIN_TAREAS);
+        } else {
+          buscarTarea(tareas);
+        }
+        break;
 
-    case 4:
-      if (!hayTareas) {
-        console.log(SIN_TAREAS);
-        return ciclo(tareas);
-      }
-      return ciclo(eliminarTarea(tareas));
+      case 3:
+        tareas = crearTarea(tareas, siguienteId(tareas));
+        break;
 
-    case 5:
-      if (!hayTareas) {
-        console.log(SIN_TAREAS);
-      } else {
-        ordenarTareas(tareas);
-      }
-      return ciclo(tareas);
+      case 4:
+        if (!hayTareas) {
+          console.log(SIN_TAREAS);
+        } else {
+          tareas = eliminarTarea(tareas);
+        }
+        break;
 
-    case 0:
-      guardarTareas(RUTA, tareas);
-      console.log("\nSaliendo del sistema...\n");
-      return tareas;
+      case 5:
+        if (!hayTareas) {
+          console.log(SIN_TAREAS);
+        } else {
+          ordenarTareas(tareas);
+        }
+        break;
 
-    default:
-      return tareas;
+      case 6:
+        if (!hayTareas) {
+          console.log(SIN_TAREAS);
+        } else {
+          tareas = verEstadisticas(tareas);
+        }
+
+        break;
+
+      case 0:
+        guardarTareas(RUTA, tareas);
+        console.log("\nSaliendo del sistema...\n");
+        salir = true;
+        break;
+    }
   }
+  return tareas;
 };
 
 //cargar las tareas guardadas y arrancar el menu con ellas
-ciclo(construirTareas(cargarTareas(RUTA)));
+ciclo(cargarTareas(RUTA));

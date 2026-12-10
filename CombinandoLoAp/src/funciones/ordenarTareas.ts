@@ -3,12 +3,12 @@ import {
   activas,
   ordenarPorDificultad,
   obtenerEstrellas,
-  Tarea,
-} from "../tipos/tipos";
-import { generarLineaTarea } from "./mostrarTarea";
+  obtenerEstado,
+} from "../tarea/modeloTarea";
+import { Tarea } from "../tarea/Tarea";
 
 const generarLineaConDificultad = (tarea: Tarea): string =>
-  `${generarLineaTarea(tarea)} | Dificultad: ${obtenerEstrellas(tarea.dificultad)}`;
+  `[ ${tarea.id} ] ${tarea.titulo} | Estado: ${obtenerEstado(tarea.estado)} | Dificultad: ${obtenerEstrellas(tarea.dificultad)}]`;
 
 export const generarVistaOrdenada = (tareas: Tarea[]): string =>
   tareas.map(generarLineaConDificultad).join("\n");

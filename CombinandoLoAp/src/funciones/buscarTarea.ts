@@ -1,5 +1,6 @@
 import { prompt } from "../entrada/entrada";
-import { obtenerEstado, Tarea } from "../tipos/tipos";
+import { obtenerEstado, activas } from "../tarea/modeloTarea";
+import { Tarea } from "../tarea/Tarea";
 
 export const filtrarPorTitulo = (tareas: Tarea[], busqueda: string): Tarea[] =>
   tareas.filter((tarea) =>
@@ -20,7 +21,7 @@ const generarVistaResultados = (tareas: Tarea[]): string =>
 
 export const buscarTarea = (tareas: Tarea[]): void => {
   const busqueda = prompt("Ingrese el titulo de la tarea a buscar: ");
-  const resultados = filtrarPorTitulo(tareas, busqueda);
+  const resultados = filtrarPorTitulo(activas(tareas), busqueda);
 
   console.log(generarVistaResultados(resultados));
 };

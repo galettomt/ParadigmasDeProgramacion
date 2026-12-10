@@ -4,8 +4,8 @@ import {
   obtenerEstado,
   obtenerDificultad,
   obtenerEstrellas,
-  Tarea,
-} from "../tipos/tipos";
+} from "../tarea/modeloTarea";
+import { Tarea } from "../tarea/Tarea";
 
 export const generarVistaDetalle = (tarea: Tarea): string =>
   [
@@ -19,14 +19,15 @@ export const generarVistaDetalle = (tarea: Tarea): string =>
     `Vencimiento: ${tarea.vencimiento ?? "No tiene fecha de vencimiento"}`,
   ].join("\n");
 
-const esAccionValida = (texto: string): boolean => ["e", "0"].includes(texto);
-
 const pedirAccion = (): string => {
   const respuesta = prompt(
     "Si deseas editarla, presiona E, o presiona 0 para volver.\n> ",
   ).toLowerCase();
-  if (esAccionValida(respuesta)) return respuesta;
+
+  if (["e", "0"].includes(respuesta)) return respuesta;
+
   console.log("ERROR: opcion invalida, intente nuevamente.\n");
+
   return pedirAccion();
 };
 
@@ -36,9 +37,7 @@ export const detalleTarea = (tarea: Tarea, tareas: Tarea[]): Tarea[] => {
 
   const accion = pedirAccion();
 
-  const resultado = accion === "e" ? editarTarea(tarea.id, tareas) : tareas;
-
   console.log("Volviendo...");
 
-  return resultado;
+  return accion === "e" ? editarTarea(tarea.id, tareas) : tareas;
 };
