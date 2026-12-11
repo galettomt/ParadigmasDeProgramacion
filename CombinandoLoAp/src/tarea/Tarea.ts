@@ -1,5 +1,9 @@
 import { Dificultad, Estado } from "./modeloTarea";
 
+/*
+ * Define los atributos que se pueden modificar de una tarea.
+ * Todos los campos son opcionales.
+ */
 export type CambiosTarea = {
   titulo?: string;
   descripcion?: string | null;
@@ -8,6 +12,11 @@ export type CambiosTarea = {
   vencimiento?: string | null;
 };
 
+/**
+ * Representa una tarea y permite modificar su información y estado.
+ * @export
+ * @class Tarea
+ */
 export class Tarea {
   private readonly _id: number;
   private _titulo: string;
@@ -107,14 +116,14 @@ export class Tarea {
   }
 
   //Metodos
-  public actualizar(cambios: CambiosTarea, fecha: string): void {
-    if (
-      cambios.titulo !== undefined &&
-      (cambios.titulo.trim() === "" || cambios.titulo.trim().length > 100)
-    ) {
-      throw new Error("Título inválido");
-    }
 
+  /**
+   * Actualiza los atributos modificables de una tarea
+   * @param {CambiosTarea} cambios
+   * @param {string} fecha
+   * @memberof Tarea
+   */
+  public actualizar(cambios: CambiosTarea, fecha: string): void {
     if (cambios.titulo !== undefined) {
       this.titulo = cambios.titulo;
     }
@@ -138,11 +147,21 @@ export class Tarea {
     this._ultimaEdicion = fecha;
   }
 
+  /**
+   * Marca la tarea como eliminada y actualiza la fecha de última edición
+   * @param {string} fecha
+   * @memberof Tarea
+   */
   public marcarEliminada(fecha: string): void {
     this._eliminada = true;
     this._ultimaEdicion = fecha;
   }
 
+  /**
+   * Indica si la tarea continúa activa.
+   * @return true  si la tarea no fue eliminada; false en caso contrario.
+   * @memberof Tarea
+   */
   public estaActiva(): boolean {
     return !this._eliminada;
   }

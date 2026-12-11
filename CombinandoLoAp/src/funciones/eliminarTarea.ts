@@ -2,9 +2,21 @@ import { prompt } from "../entrada/entrada";
 import { activas } from "../tarea/modeloTarea";
 import { Tarea } from "../tarea/Tarea";
 
+/**
+ * Solicita confirmacion al usuario mediante una respuesta afirmativa o negativa
+ * @param mensaje Mensaje que se mostrara antes de solicitar la confirmacion
+ * @returns true si el usuario responde "s"; false en caso contrario
+ */
 const confirmar = (mensaje: string) =>
   prompt(`${mensaje} (s/n)\n> `).toLowerCase() === "s";
 
+/**
+ * Permite eliminar logicamente una tarea despues de confirmar la operacion
+ * La tarea permanece en el arreglo, pero queda marcada como eliminada
+ *
+ * @param tareas Lista de tareas disponibles
+ * @returns La lista de tareas con la modificación realizada
+ */
 export const eliminarTarea = (tareas: Tarea[]): Tarea[] => {
   const id = parseInt(
     prompt("Ingrese el ID de la tarea a eliminar (0 para volver)\n> "),

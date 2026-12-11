@@ -1,3 +1,4 @@
+import { prompt } from "../entrada/entrada";
 import {
   activas,
   Estado,
@@ -6,14 +7,24 @@ import {
   obtenerEstado,
   obtenerDificultad,
 } from "../tarea/modeloTarea";
-
 import { Tarea } from "../tarea/Tarea";
 
+/**
+ * Calcula la cantidad de tareas que no fueron eliminadas
+ * @param tareas Lista de tareas
+ * @returns Cantidad de tareas activas
+ */
 export const totalTareas = (tareas: Tarea[]): number => activas(tareas).length; //cuento las tareas que NO estan eliminadas.
 
 export const cantidadPorEstado = (tareas: Tarea[], estado: Estado): number =>
   activas(tareas).filter((t) => t.estado === estado).length;
 
+/**
+ * Calcula el porcentaje de tareas que pertenecen a un estado determinado
+ * @param tareas Lista de tareas
+ * @param estado Estado que se desea contabilizar
+ * @returns Porcentaje de tareas correspondiente al estado
+ */
 export const porcentajePorEstado = (
   tareas: Tarea[],
   estado: Estado,
@@ -58,6 +69,9 @@ const generarEstadisticasDificultad = (tareas: Tarea[]): string =>
     )
     .join("\n");
 
+/**
+ * Opciones disponibles para consultar estadisticas
+ */
 export type OpcionEstadistica = 1 | 2 | 3;
 
 const generarEstadistica = Object.freeze({
@@ -66,10 +80,19 @@ const generarEstadistica = Object.freeze({
   3: generarEstadisticasDificultad,
 });
 
+/**
+ * Muestra las estadisticas correspondientes a la opcion seleccionada
+ * @param op Opcion de estadistica seleccionada
+ * @param tareas Lista de tareas
+ * @returns La lista de tareas
+ */
 export const mostrarEstadistica = (
   op: OpcionEstadistica,
   tareas: Tarea[],
 ): Tarea[] => {
-  console.log(generarEstadistica[op](tareas));
+  console.log("\n", generarEstadistica[op](tareas));
+
+  prompt("\nPulsa cualquier tecla para volver\n> ");
+  console.log("\nVolviendo...");
   return tareas;
 };
