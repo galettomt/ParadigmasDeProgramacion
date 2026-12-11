@@ -8,6 +8,7 @@ import {
 import { Tarea } from "../tarea/Tarea";
 
 /**
+ * FUNCION PURA
  * Genera una representacion textual con toda la informacion de una tarea
  * @param tarea Tarea cuyos datos se desean mostrar
  * @returns Texto con el detalle completo de la tarea
@@ -24,6 +25,7 @@ export const generarVistaDetalle = (tarea: Tarea): string =>
     `Vencimiento: ${tarea.vencimiento ?? "No tiene fecha de vencimiento"}`,
   ].join("\n");
 
+// ==================== FUNCIONES IMPURAS ====================
 /**
  * Solicita al usuario una accion y valida su respuesta.
  * Permite editar la tarea o regresar al menu anterior.

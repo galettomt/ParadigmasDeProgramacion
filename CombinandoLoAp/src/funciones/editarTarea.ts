@@ -7,6 +7,7 @@ import {
 } from "../tarea/modeloTarea";
 import { Tarea, CambiosTarea } from "../tarea/Tarea";
 
+// ==================== FUNCIONES PURAS ====================
 /**
  * Busca una tarea mediante su identificador
  * @param tareas Lista de tareas donde se realiza la busqueda
@@ -59,6 +60,7 @@ const cambioEstado = (texto: string): {} | { estado: Estado } =>
 const cambioDificultad = (texto: string) =>
   esVacio(texto) ? {} : { dificultad: Number(texto) as Dificultad };
 
+// ==================== FUNCIONES PURAS ====================
 /**
  * Solicita un dato opcional y repite la solicitud hasta recibir uno valido
  * Permite dejar el campo vacio para conservar su valor actual

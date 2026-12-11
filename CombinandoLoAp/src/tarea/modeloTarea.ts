@@ -38,6 +38,7 @@ export type Estado = keyof typeof ESTADOS;
  */
 export type Dificultad = keyof typeof DIFICULTADES;
 
+// ==================== FUNCIONES PURAS ====================
 /**
  * Devuelve la representación visual de una dificultad mediante estrellas.
  * @param dificultad Nivel de dificultad de la tarea.

@@ -15,18 +15,20 @@ import {
 const RUTA = "./src/datos/tasks.json";
 
 /**
- * Calcula el siguiente identificador disponible.
- * @param tareas Lista de tareas existentes.
- * @returns El identificador siguiente al mayor ID registrado.
+ * FUNCION PURA
+ * Calcula el siguiente identificador disponible
+ * @param tareas Lista de tareas existentes
+ * @returns El identificador siguiente al mayor ID registrado
  */
 const siguienteId = (tareas: Tarea[]): number =>
   tareas.reduce((max, t) => Math.max(max, t.id), 0) + 1;
 
+// ==================== FUNCIONES IMPURAS ====================
 /**
- * Solicita al usuario una opción hasta recibir una de las permitidas.
- * @param mensaje Mensaje que se muestra al solicitar la opción.
- * @param opciones Lista de opciones válidas.
- * @returns Opción seleccionada por el usuario.
+ * Solicita al usuario una opcion hasta recibir una de las permitidas
+ * @param mensaje Mensaje que se muestra al solicitar la opcion
+ * @param opciones Lista de opciones validas
+ * @returns Opcion seleccionada por el usuario
  */
 const pedirOpcion = (mensaje: string, opciones: number[]): number => {
   const op = parseInt(prompt(mensaje));
@@ -44,9 +46,9 @@ const MENU_FILTRO =
   "[1] Todas\n[2] Pendiente\n[3] En curso\n[4] Terminadas\n[5] Canceladas\n[0] Volver\n> ";
 
 /**
- * Permite seleccionar un filtro y consultar las tareas correspondientes.
- * @param tareas Lista de tareas disponibles.
- * @returns Lista de tareas luego de la posible edición.
+ * Permite seleccionar un filtro y consultar las tareas correspondientes
+ * @param tareas Lista de tareas disponibles
+ * @returns Lista de tareas luego de la posible edicion
  */
 const verTareas = (tareas: Tarea[]): Tarea[] => {
   console.log("¿Que tareas deseas ver?\n");
@@ -64,9 +66,9 @@ const MENU_ESTADISTICAS =
   "[1] Cantidad total de tareas\n[2] Porcentaje/Cantidad de tareas en cada estado\n[3] Porcentaje/Cantidad de tareas segun cada dificultad\n[0] Volver\n> ";
 
 /**
- * Permite seleccionar y mostrar una estadística de las tareas.
- * @param tareas Lista de tareas disponibles.
- * @returns Lista de tareas sin modificaciones.
+ * Permite seleccionar y mostrar una estadistica de las tareas
+ * @param tareas Lista de tareas disponibles
+ * @returns Lista de tareas sin modificaciones
  */
 const verEstadisticas = (tareas: Tarea[]): Tarea[] => {
   console.log("\nESTADISTICAS\n");
@@ -84,8 +86,8 @@ const SIN_TAREAS = "\nNo tenes ninguna tarea cargada.";
 
 // Recibe el estado actual y devuelve el estado final al salir
 /**
- * Ejecuta el menú principal y coordina las operaciones del sistema.
- * @param tareasIniciales Lista de tareas cargadas al iniciar el programa.
+ * Ejecuta el menu principal y coordina las operaciones del sistema
+ * @param tareasIniciales Lista de tareas cargadas al iniciar el programa
  */
 const ciclo = (tareasIniciales: Tarea[]): Tarea[] => {
   let tareas = tareasIniciales;

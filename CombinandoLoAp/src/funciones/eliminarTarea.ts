@@ -2,6 +2,7 @@ import { prompt } from "../entrada/entrada";
 import { activas } from "../tarea/modeloTarea";
 import { Tarea } from "../tarea/Tarea";
 
+// ==================== FUNCIONES IMPURAS ====================
 /**
  * Solicita confirmacion al usuario mediante una respuesta afirmativa o negativa
  * @param mensaje Mensaje que se mostrara antes de solicitar la confirmacion

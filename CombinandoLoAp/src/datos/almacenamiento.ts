@@ -2,27 +2,28 @@ import fs from "fs";
 import { validarTarea } from "../tarea/modeloTarea";
 import { Tarea } from "../tarea/Tarea";
 
+// ==================== FUNCIONES PURAS ====================
 /**
- * Filtra las tareas y conserva unicamente las que cumplen las validaciones.
- * @param tareas Lista de tareas a validar.
- * @returns Nueva lista con las tareas válidas.
+ * Filtra las tareas y conserva unicamente las que cumplen las validaciones
+ * @param tareas Lista de tareas a validar
+ * @returns Nueva lista con las tareas validas
  */
 export const filtrarValidas = (tareas: Tarea[]): Tarea[] =>
   tareas.filter(validarTarea);
 
 /**
- * Genera un resumen de las tareas leídas, válidas y omitidas.
- * @param leidas Cantidad total de tareas leídas.
- * @param validas Cantidad de tareas que superaron las validaciones.
- * @returns Texto con el resumen de carga.
+ * Genera un resumen de las tareas leidas, validas y omitidas
+ * @param leidas Cantidad total de tareas leidas
+ * @param validas Cantidad de tareas que superaron las validaciones
+ * @returns Texto con el resumen de carga
  */
 export const resumenCarga = (leidas: number, validas: number): string =>
   `\nLeidas: ${leidas} | Validas: ${validas} | Omitidas: ${leidas - validas}`;
 
 /**
- * Convierte una instancia de Tarea en un objeto plano para guardarlo en JSON.
- * @param tarea Tarea que se desea transformar.
- * @returns Objeto con los datos serializables de la tarea.
+ * Convierte una instancia de Tarea en un objeto plano para guardarlo en JSON
+ * @param tarea Tarea que se desea transformar
+ * @returns Objeto con los datos serializables de la tarea
  */
 export const formatoArchivo = (tarea: Tarea) => ({
   id: tarea.id,
@@ -37,9 +38,9 @@ export const formatoArchivo = (tarea: Tarea) => ({
 });
 
 /**
- * Reconstruye una instancia de Tarea a partir de datos obtenidos del archivo.
- * @param datos Datos almacenados que representan una tarea.
- * @returns Nueva instancia de Tarea.
+ * Reconstruye una instancia de Tarea a partir de datos obtenidos del archivo
+ * @param datos Datos almacenados que representan una tarea
+ * @returns Nueva instancia de Tarea
  */
 export const reconstruirTarea = (datos: any): Tarea =>
   new Tarea(
@@ -55,18 +56,19 @@ export const reconstruirTarea = (datos: any): Tarea =>
   );
 
 /**
- * Convierte una lista de tareas en una cadena JSON formateada.
- * @param tareas Lista de tareas que se desea convertir.
- * @returns Cadena JSON con los datos de las tareas.
+ * Convierte una lista de tareas en una cadena JSON formateada
+ * @param tareas Lista de tareas que se desea convertir
+ * @returns Cadena JSON con los datos de las tareas
  */
 export const convertirTareasAJSON = (tareas: Tarea[]): string =>
   JSON.stringify(tareas.map(formatoArchivo), null, 2);
 
+// ==================== FUNCIONES IMPURAS ====================
 /**
- * Lee las tareas desde un archivo, reconstruye sus instancias y filtra las inválidas.
- * Si el archivo no existe, devuelve una lista vacía.
- * @param rutaArchivo Ruta del archivo JSON que se desea leer.
- * @returns Lista de tareas válidas cargadas.
+ * Lee las tareas desde un archivo, reconstruye sus instancias y filtra las invalidas
+ * Si el archivo no existe, devuelve una lista vacia
+ * @param rutaArchivo Ruta del archivo JSON que se lee
+ * @returns Lista de tareas validas cargadas
  */
 export const cargarTareas = (rutaArchivo = "tasks.json"): Tarea[] => {
   try {
@@ -95,9 +97,9 @@ export const cargarTareas = (rutaArchivo = "tasks.json"): Tarea[] => {
 };
 
 /**
- * Serializa y guarda las tareas en un archivo JSON.
- * @param rutaArchivo Ruta del archivo donde se guardarán las tareas.
- * @param tareas Lista de tareas que se desea guardar.
+ * Serializa y guarda las tareas en un archivo JSON
+ * @param rutaArchivo Ruta del archivo donde se guardaran las tareas
+ * @param tareas Lista de tareas que se desea guardar
  */
 export const guardarTareas = (rutaArchivo: string, tareas: Tarea[]): void => {
   fs.writeFileSync(rutaArchivo, convertirTareasAJSON(tareas), "utf-8");

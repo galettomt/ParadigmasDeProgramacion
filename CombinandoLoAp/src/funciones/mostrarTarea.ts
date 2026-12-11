@@ -12,6 +12,7 @@ const filtroEstados = Object.freeze({
   5: { titulo: "Estas son todas tus tareas CANCELADAS\n", estado: "c" },
 } as const);
 
+// ==================== FUNCIONES PURAS ====================
 /**
  * Filtra las tareas segun el estado indicado
  * Si no se especifica un estado, devuelve todas las tareas recibidas
@@ -39,6 +40,7 @@ export const generarVistaLista = (tareas: Tarea[]): string =>
         )
         .join("\n");
 
+// ==================== FUNCIONES PURAS ====================
 /**
  * Permite seleccionar una tarea visible para consultar sus detalles
  * @param visibles Tareas disponibles para seleccionar

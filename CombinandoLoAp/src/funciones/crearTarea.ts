@@ -3,6 +3,7 @@ import { validarTarea, Dificultad } from "../tarea/modeloTarea";
 import { construirTarea } from "../tarea/construirTarea";
 import { Tarea } from "../tarea/Tarea";
 
+// ==================== FUNCIONES PURAS ====================
 /**
  * Comprueba que un texto no este vacio y no supere los 100 caracteres
  * @param texto Texto que se desea validar
@@ -30,6 +31,7 @@ export const agregarTarea = (tareas: Tarea[], tarea: Tarea): Tarea[] => [
   tarea,
 ];
 
+// ==================== FUNCIONES IMPURAS ====================
 /**
  * Construye una tarea a partir de los datos proporcionados
  * Convierte los campos opcionales vacíos en null

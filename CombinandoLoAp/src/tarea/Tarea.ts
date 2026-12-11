@@ -28,6 +28,7 @@ export class Tarea {
   private _vencimiento: string | null;
   private _eliminada: boolean;
 
+  // ==================== FUNCIONES PURAS ====================
   constructor(
     id: number,
     titulo: string,
@@ -87,6 +88,7 @@ export class Tarea {
     return this._eliminada;
   }
 
+  // ==================== FUNCIONES IMPURAS ====================
   //Setters
 
   public set titulo(nuevoTitulo: string) {
@@ -148,8 +150,8 @@ export class Tarea {
   }
 
   /**
-   * Marca la tarea como eliminada y actualiza la fecha de última edición
-   * @param {string} fecha
+   * Marca la tarea como eliminada y actualiza la fecha de última edición.
+   * @param fecha Fecha y hora en que se elimina la tarea.
    * @memberof Tarea
    */
   public marcarEliminada(fecha: string): void {
@@ -158,7 +160,8 @@ export class Tarea {
   }
 
   /**
-   * Indica si la tarea continúa activa.
+   * Funcion pura
+   * Indica si la tarea continua activa.
    * @return true  si la tarea no fue eliminada; false en caso contrario.
    * @memberof Tarea
    */

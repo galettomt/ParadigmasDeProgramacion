@@ -9,6 +9,7 @@ import {
 } from "../tarea/modeloTarea";
 import { Tarea } from "../tarea/Tarea";
 
+// ==================== FUNCIONES PURAS ====================
 /**
  * Calcula la cantidad de tareas que no fueron eliminadas
  * @param tareas Lista de tareas
@@ -81,6 +82,7 @@ const generarEstadistica = Object.freeze({
 });
 
 /**
+ * FUNCION IMPURA
  * Muestra las estadisticas correspondientes a la opcion seleccionada
  * @param op Opcion de estadistica seleccionada
  * @param tareas Lista de tareas

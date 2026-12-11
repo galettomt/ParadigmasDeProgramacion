@@ -7,6 +7,7 @@ import {
 } from "../tarea/modeloTarea";
 import { Tarea } from "../tarea/Tarea";
 
+// ==================== FUNCIONES PURAS ====================
 /**
  * Genera una linea de texto con el identificador, titulo, estado y dificultad de una tarea.
  * @param tarea Tarea que se desea representar.
@@ -24,6 +25,7 @@ export const generarVistaOrdenada = (tareas: Tarea[]): string =>
   tareas.map(generarLineaConDificultad).join("\n");
 
 /**
+ * IMPURA
  * Muestra las tareas activas ordenadas por dificultad, de menor a mayor
  * @param tareas Lista completa de tareas
  * @returns La lista original de tareas sin modificaciones
